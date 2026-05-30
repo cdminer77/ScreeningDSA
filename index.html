@@ -1,0 +1,2083 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Screening DSA — Valutazione delle Difficoltà di Apprendimento</title>
+  <meta name="description" content="Strumento di screening interattivo per l'identificazione precoce dei possibili Disturbi Specifici dell'Apprendimento (DSA): dislessia, disortografia, disgrafia e discalculia.">
+  
+  <!-- SEO & Social Meta Tags -->
+  <meta property="og:title" content="Screening DSA — Valutazione delle Difficoltà di Apprendimento">
+  <meta property="og:description" content="Strumento di screening per l'identificazione precoce dei Disturbi Specifici dell'Apprendimento (DSA). Genera un referto stampabile ed orientativo.">
+  <meta property="og:type" content="website">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ─── SYSTEM VARIABLES (LIGHT/DARK THEMES) ─── */
+    :root[data-theme="light"] {
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-hover: #f1f5f9;
+      --bg-surface-accent: #f0fdf4;
+      --bg-surface-muted: #f8fafc;
+      
+      --border-color: #e2e8f0;
+      --border-color-hover: #cbd5e1;
+      --border-active: #0d9488;
+      
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      
+      --color-primary: #0d9488;
+      --color-primary-hover: #0f766e;
+      --color-primary-light: #ccfbf1;
+      --color-primary-text: #115e59;
+      
+      --color-accent: #3b82f6;
+      --color-accent-light: #dbeafe;
+      --color-accent-text: #1d4ed8;
+      
+      --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -4px rgba(0,0,0,0.05);
+      --shadow-premium: 0 20px 25px -5px rgba(15, 23, 42, 0.03), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+      
+      --glass-bg: rgba(255, 255, 255, 0.8);
+      --glass-border: rgba(255, 255, 255, 0.5);
+    }
+    
+    :root[data-theme="dark"] {
+      --bg-base: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-surface-hover: #334155;
+      --bg-surface-accent: #064e3b;
+      --bg-surface-muted: #1e293b;
+      
+      --border-color: #334155;
+      --border-color-hover: #475569;
+      --border-active: #14b8a6;
+      
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-light: #94a3b8;
+      
+      --color-primary: #14b8a6;
+      --color-primary-hover: #2dd4bf;
+      --color-primary-light: #115e59;
+      --color-primary-text: #ccfbf1;
+      
+      --color-accent: #60a5fa;
+      --color-accent-light: #1e3a8a;
+      --color-accent-text: #dbeafe;
+      
+      --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.2);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.3), 0 2px 4px -2px rgba(0,0,0,0.3);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.4), 0 4px 6px -4px rgba(0,0,0,0.4);
+      --shadow-premium: 0 20px 25px -5px rgba(0,0,0,0.4), 0 8px 10px -6px rgba(0,0,0,0.4);
+      
+      --glass-bg: rgba(30, 41, 59, 0.8);
+      --glass-border: rgba(255, 255, 255, 0.05);
+    }
+    
+    /* ─── RESET & FONTS ─── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes scaleUp {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes progressGlow {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+    
+    .animate-fade-in {
+      animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    
+    .animate-scale-up {
+      animation: scaleUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    
+    /* ─── CUSTOM SCROLLBAR ─── */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-base);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-light);
+    }
+    
+    /* ─── LAYOUT & HEADER ─── */
+    .site-header {
+      background-color: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      padding: 0 1.5rem;
+      gap: 1rem;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+    
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--color-primary), #14b8a6);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
+      flex-shrink: 0;
+    }
+    
+    .logo-mark svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2.5;
+    }
+    
+    .logo-text {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    
+    .logo-sub {
+      font-size: 11px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-light);
+      display: block;
+      line-height: 1.2;
+      margin-top: 1px;
+      font-weight: 500;
+    }
+    
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .theme-toggle-btn {
+      background: none;
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      background-color: var(--bg-surface);
+    }
+    
+    .theme-toggle-btn:hover {
+      border-color: var(--border-color-hover);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+    
+    .theme-toggle-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+    
+    .header-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--color-primary-text);
+      background-color: var(--color-primary-light);
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(13, 148, 136, 0.15);
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+    
+    @media(max-width: 480px) {
+      .header-badge {
+        display: none;
+      }
+    }
+    
+    main {
+      flex: 1;
+      max-width: 900px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+    
+    /* ─── TYPOGRAPHY ─── */
+    h1, h2, h3, h4 {
+      font-family: 'Lora', serif;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--text-main);
+    }
+    
+    h1 {
+      font-size: 32px;
+      letter-spacing: -0.02em;
+    }
+    
+    h2 {
+      font-size: 22px;
+      letter-spacing: -0.01em;
+    }
+    
+    h3 {
+      font-size: 18px;
+    }
+    
+    p {
+      color: var(--text-muted);
+    }
+    
+    /* ─── RESUME BANNER ─── */
+    .resume-banner {
+      background: linear-gradient(135deg, var(--color-accent-light), var(--bg-surface));
+      border: 1.5px solid var(--color-accent);
+      border-radius: 16px;
+      padding: 18px 24px;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .resume-banner-text {
+      flex: 1;
+    }
+    
+    .resume-banner-text h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-accent-text);
+      margin-bottom: 3px;
+    }
+    
+    .resume-banner-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    
+    .resume-banner-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    
+    @media(max-width: 600px) {
+      .resume-banner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 16px;
+      }
+      .resume-banner-actions {
+        justify-content: flex-end;
+      }
+    }
+    
+    /* ─── PROGRESS BAR ─── */
+    .progress-wrap {
+      margin-bottom: 2rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    
+    .progress-track {
+      height: 8px;
+      background-color: var(--bg-base);
+      border-radius: 99px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--color-primary), #14b8a6, #2dd4bf);
+      border-radius: 99px;
+      transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+    
+    .progress-bar::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+      animation: progressGlow 2s infinite linear;
+    }
+    
+    /* ─── CARD SCREEN GENERAL ─── */
+    .glass-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow-premium);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    @media(max-width: 600px) {
+      .glass-card {
+        padding: 1.75rem 1.25rem;
+      }
+    }
+    
+    /* ─── INTRO SCREEN ─── */
+    .intro-hero {
+      margin-bottom: 2.25rem;
+    }
+    
+    .intro-hero h1 {
+      margin-bottom: 1rem;
+      font-size: 34px;
+      background: linear-gradient(135deg, var(--text-main), var(--color-primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .intro-hero p {
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    
+    .disclaimer-box {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), rgba(245, 158, 11, 0.01));
+      border: 1.5px solid rgba(245, 158, 11, 0.3);
+      border-radius: 14px;
+      padding: 18px 22px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    
+    .disclaimer-box strong {
+      color: #d97706;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    
+    .subject-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    
+    .subject-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 2.5rem;
+    }
+    
+    @media(max-width: 600px) {
+      .subject-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .subject-card {
+      padding: 20px 24px;
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      background-color: var(--bg-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .subject-card:hover {
+      border-color: var(--border-color-hover);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      background-color: var(--bg-surface-hover);
+    }
+    
+    .subject-card.active {
+      border-color: var(--color-primary);
+      background-color: var(--bg-surface-accent);
+      box-shadow: 0 4px 20px rgba(13, 148, 136, 0.1);
+    }
+    
+    .subject-card .sc-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+      display: block;
+    }
+    
+    .subject-card .sc-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: block;
+      margin-bottom: 6px;
+    }
+    
+    .subject-card .sc-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: block;
+      line-height: 1.5;
+    }
+    
+    .subject-card.active .sc-sub {
+      color: var(--text-muted);
+    }
+    
+    .subject-card::after {
+      content: '✓';
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 20px;
+      height: 20px;
+      background: var(--color-primary);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: bold;
+      opacity: 0;
+      transform: scale(0.6);
+      transition: all 0.2s ease;
+    }
+    
+    .subject-card.active::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+    
+    .area-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 2rem;
+    }
+    
+    .area-pill {
+      font-size: 11.5px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    
+    /* ─── AREA TABS (QUESTIONNAIRE SCREEN) ─── */
+    .area-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+    }
+    
+    .a-tab {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 99px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-light);
+    }
+    
+    .a-tab:hover {
+      border-color: var(--border-color-hover);
+      color: var(--text-muted);
+    }
+    
+    .a-tab.active {
+      color: #fff !important;
+      border-color: transparent !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .a-tab.done:not(.active) {
+      background-color: var(--bg-surface-muted);
+      opacity: 0.8;
+    }
+    
+    /* ─── QUESTION STACK ─── */
+    .area-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 1.5rem;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .area-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .area-meta {
+      flex: 1;
+    }
+    
+    .area-title {
+      font-family: 'Lora', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+    
+    .area-counter {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+    
+    .q-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 2rem;
+    }
+    
+    .q-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px 24px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .q-card.done {
+      border-color: rgba(13, 148, 136, 0.4);
+      background-color: var(--bg-surface-muted);
+    }
+    
+    .q-card.active {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .q-num {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-light);
+      margin-bottom: 8px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    
+    .q-text {
+      font-size: 15px;
+      color: var(--text-main);
+      line-height: 1.6;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+    
+    .q-opts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    
+    @media(max-width: 540px) {
+      .q-opts {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .q-opt {
+      padding: 10px 8px;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      background-color: var(--bg-base);
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      color: var(--text-muted);
+      line-height: 1.3;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    
+    .q-opt:hover {
+      background-color: var(--border-color);
+      border-color: var(--border-color-hover);
+      color: var(--text-main);
+    }
+    
+    .q-opt.opt-selected {
+      color: #fff !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transform: translateY(-1px);
+    }
+    
+    .q-opt.opt-0.opt-selected {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #059669;
+    }
+    .q-opt.opt-1.opt-selected {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: #d97706;
+    }
+    .q-opt.opt-2.opt-selected {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      border-color: #ea580c;
+    }
+    .q-opt.opt-3.opt-selected {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border-color: #dc2626;
+    }
+    
+    /* ─── NAVIGATION BUTTONS ─── */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+    
+    .nav-info {
+      font-size: 13px;
+      color: var(--text-light);
+      text-align: center;
+      flex: 1;
+      font-weight: 500;
+    }
+    
+    .btn {
+      padding: 10px 22px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    
+    .btn-outline {
+      background-color: var(--bg-surface);
+      border-color: var(--border-color);
+      color: var(--text-muted);
+    }
+    
+    .btn-outline:hover:not(:disabled) {
+      background-color: var(--bg-surface-hover);
+      border-color: var(--border-color-hover);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+    
+    .btn-outline:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+    }
+    
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--color-primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(13, 148, 136, 0.25);
+    }
+    
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    
+    .btn-print {
+      background-color: #1e293b;
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .btn-print:hover {
+      background-color: #0f172a;
+      transform: translateY(-1px);
+    }
+    
+    /* ─── RESULTS SCREEN ─── */
+    .results-header {
+      margin-bottom: 2rem;
+    }
+    
+    .results-header h1 {
+      margin-bottom: 0.5rem;
+    }
+    
+    .results-header p {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    
+    /* Risk Card Layout */
+    .risk-card {
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 2.25rem;
+      border: 1.5px solid transparent;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-md);
+    }
+    
+    @media(max-width: 600px) {
+      .risk-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+    
+    .risk-left {
+      flex-shrink: 0;
+      position: relative;
+    }
+    
+    /* Circular Progress Design */
+    .circular-progress {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .circular-progress svg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    
+    .circular-progress svg circle {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke-width: 6;
+      stroke-linecap: round;
+    }
+    
+    .circular-progress svg circle.circle-bg {
+      stroke: rgba(0, 0, 0, 0.05);
+    }
+    
+    .circular-progress svg circle.circle-fill {
+      stroke-dasharray: 226; /* 2 * pi * r (r=36) -> ~226.19 */
+      transition: stroke-dashoffset 0.8s ease-out;
+    }
+    
+    .score-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: inherit;
+    }
+    
+    .risk-right {
+      flex: 1;
+    }
+    
+    .risk-card .rc-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .risk-card .rc-title {
+      font-family: 'Lora', serif;
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      line-height: 1.3;
+    }
+    
+    .risk-card .rc-desc {
+      font-size: 13.5px;
+      line-height: 1.7;
+      opacity: 0.95;
+    }
+    
+    /* Risk Levels Classes */
+    .risk-0 {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.07), rgba(16, 185, 129, 0.02));
+      border-color: rgba(16, 185, 129, 0.3);
+      color: #064e3b;
+    }
+    .risk-0 .circle-fill { stroke: #10b981; }
+    
+    .risk-1 {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.07), rgba(245, 158, 11, 0.02));
+      border-color: rgba(245, 158, 11, 0.3);
+      color: #78350f;
+    }
+    .risk-1 .circle-fill { stroke: #d97706; }
+    
+    .risk-2 {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.07), rgba(249, 115, 22, 0.02));
+      border-color: rgba(249, 115, 22, 0.3);
+      color: #7c2d12;
+    }
+    .risk-2 .circle-fill { stroke: #ea580c; }
+    
+    .risk-3 {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.07), rgba(239, 68, 68, 0.02));
+      border-color: rgba(239, 68, 68, 0.3);
+      color: #7f1d1d;
+    }
+    .risk-3 .circle-fill { stroke: #dc2626; }
+    
+    /* Dashboard Detail Grid */
+    .areas-section {
+      margin-bottom: 2.25rem;
+    }
+    
+    .areas-section h2 {
+      margin-bottom: 1rem;
+    }
+    
+    .area-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    
+    @media(max-width: 640px) {
+      .area-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .area-row {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .ar-left {
+      flex: 1;
+    }
+    
+    .ar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    
+    .ar-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .ar-pct {
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    
+    .ar-sym {
+      font-size: 10px;
+      margin-left: 4px;
+      opacity: 0.7;
+    }
+    
+    .ar-track {
+      height: 6px;
+      background-color: var(--bg-base);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    
+    .ar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    /* Legend Panel */
+    .color-legend {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 2.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .color-legend h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+    
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    
+    @media(max-width: 640px) {
+      .legend-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .legend-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-base);
+    }
+    
+    .legend-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    
+    .legend-body .l-label {
+      font-size: 13px;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 2px;
+    }
+    
+    .legend-body .l-range {
+      font-size: 11px;
+      color: var(--text-light);
+      display: block;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+    
+    .legend-body .l-desc {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: block;
+      line-height: 1.5;
+    }
+    
+    .color-note {
+      font-size: 11.5px;
+      color: var(--text-light);
+      line-height: 1.6;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+    
+    /* Actions panel */
+    .action-section {
+      background-color: var(--bg-surface-accent);
+      border: 1px solid rgba(13, 148, 136, 0.2);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 2.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .action-section h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--color-primary-text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .action-section p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    
+    .action-section ul {
+      margin-top: 10px;
+      padding-left: 1.25rem;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+    
+    .action-section li {
+      margin-bottom: 6px;
+    }
+    
+    .result-nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    
+    .result-nav .restart {
+      font-size: 13px;
+      color: var(--text-light);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 4px 8px;
+      font-weight: 600;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    
+    .result-nav .restart:hover {
+      color: var(--text-main);
+    }
+    
+    .legal-note {
+      font-size: 11px;
+      color: var(--text-light);
+      line-height: 1.6;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-color);
+      margin-top: 2rem;
+    }
+    
+    /* ─── FOOTER ─── */
+    .site-footer {
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-light);
+      line-height: 1.6;
+      margin-top: auto;
+    }
+    
+    /* ─────────────────────────────────────────
+       PRINT STYLES (PDF OPTIMIZED)
+       ───────────────────────────────────────── */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-shadow: none !important;
+        transition: none !important;
+      }
+      body {
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 10pt;
+        line-height: 1.4;
+      }
+      .site-header, .site-footer, .progress-wrap, .area-nav, .nav-bar, 
+      .theme-toggle-btn, .result-nav, .restart, .color-note {
+        display: none !important;
+      }
+      main {
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+      }
+      .screen {
+        display: none !important;
+      }
+      .screen.results-screen {
+        display: block !important;
+      }
+      .glass-card {
+        border: none !important;
+        padding: 0 !important;
+        background: none !important;
+      }
+      .print-header {
+        display: block !important;
+      }
+      h1 { font-size: 18pt; margin-bottom: 6pt; }
+      h2 { font-size: 13pt; margin-top: 12pt; margin-bottom: 6pt; }
+      h3 { font-size: 11pt; margin-top: 10pt; margin-bottom: 4pt; }
+      
+      .results-header {
+        margin-bottom: 10pt;
+      }
+      
+      .risk-card {
+        margin-bottom: 12pt;
+        padding: 12pt 16pt !important;
+        border: 1pt solid #cbd5e1 !important;
+        background: #f8fafc !important;
+        color: #000 !important;
+        display: flex !important;
+        flex-direction: row !important;
+        gap: 16pt !important;
+        page-break-inside: avoid;
+      }
+      
+      .risk-0 { border-color: #86efac !important; background: #f0fdf4 !important; }
+      .risk-1 { border-color: #fcd34d !important; background: #fffbeb !important; }
+      .risk-2 { border-color: #fdba74 !important; background: #fff7ed !important; }
+      .risk-3 { border-color: #fca5a5 !important; background: #fef2f2 !important; }
+      
+      .area-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8pt !important;
+      }
+      .area-row {
+        margin-bottom: 4pt;
+        padding: 8pt 10pt !important;
+        border: 1pt solid #cbd5e1 !important;
+        background: #fff !important;
+        page-break-inside: avoid;
+      }
+      .ar-fill {
+        background-color: #475569 !important;
+      }
+      
+      .color-legend {
+        margin-top: 15pt;
+        margin-bottom: 10pt;
+        padding: 10pt 12pt !important;
+        border: 1pt solid #cbd5e1 !important;
+        page-break-inside: avoid;
+      }
+      .legend-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6pt !important;
+      }
+      .legend-item {
+        padding: 6pt 8pt !important;
+        border: 1pt solid #e2e8f0 !important;
+        background: #f8fafc !important;
+      }
+      
+      .action-section {
+        margin-top: 15pt;
+        margin-bottom: 10pt;
+        padding: 12pt 16pt !important;
+        border: 1pt solid #cbd5e1 !important;
+        background: #f0faf9 !important;
+        page-break-inside: avoid;
+      }
+      .action-section h3 {
+        color: #0f766e !important;
+      }
+      
+      .legal-note {
+        margin-top: 15pt;
+        padding-top: 8pt;
+        font-size: 8pt;
+        border-top: 1px solid #cbd5e1 !important;
+      }
+      
+      /* A4 page control */
+      @page {
+        margin: 15mm;
+        size: A4 portrait;
+      }
+    }
+    
+    .print-header {
+      display: none;
+      padding-bottom: 12pt;
+      margin-bottom: 12pt;
+      border-bottom: 2px solid var(--color-primary);
+    }
+    .print-header .ph-title {
+      font-family: 'Lora', serif;
+      font-size: 22pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 2pt;
+    }
+    .print-header .ph-sub {
+      font-size: 9.5pt;
+      color: #475569;
+      margin-bottom: 12pt;
+      font-weight: 500;
+    }
+    .print-header .ph-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      font-size: 9pt;
+    }
+    .print-header .ph-meta-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 6px 10px;
+      background: #f8fafc;
+    }
+    .print-header .ph-meta-item .pm-label {
+      color: #64748b;
+      display: block;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 1px;
+    }
+    .print-header .ph-meta-item .pm-val {
+      font-weight: 600;
+      color: #0f172a;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" aria-label="Intestazione sito">
+  <div class="header-inner">
+    <a href="#" class="logo" aria-label="Screening DSA - Home" onclick="restartTest(); return false;">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
+          <rect x="9" y="3" width="6" height="4" rx="2"/>
+          <path d="M9 12h6M9 16h4"/>
+        </svg>
+      </div>
+      <div>
+        <span class="logo-text">Screening DSA</span>
+        <span class="logo-sub">Questionario di valutazione</span>
+      </div>
+    </a>
+    
+    <div class="header-controls">
+      <span class="header-badge">Solo orientativo — non diagnostico</span>
+      <button class="theme-toggle-btn" id="theme-toggle" onclick="toggleTheme()" aria-label="Cambia tema chiaro/scuro">
+        <!-- Sun Icon (hidden by default) -->
+        <svg id="theme-sun" viewBox="0 0 24 24" style="display:none;"><path d="M12 7a5 5 0 1 1-4.99 5A5 5 0 0 1 12 7m0-5a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1zm0 16a1 1 0 0 1 1 1v2a1 1 0 0 1-2 0v-2a1 1 0 0 1 1-1zM5.64 6.34a1 1 0 0 1 0 1.41l-1.42 1.42a1 1 0 0 1-1.41-1.41L4.22 6.34a1 1 0 0 1 1.42 0zm14.14 14.14a1 1 0 0 1 0 1.41l-1.42 1.42a1 1 0 0 1-1.41-1.41l1.42-1.42a1 1 0 0 1 1.41 0zM1 12a1 1 0 0 1 1-1h2a1 1 0 0 1 0 2H2a1 1 0 0 1-1-1zm18 0a1 1 0 0 1 1-1h2a1 1 0 0 1 0 2h-2a1 1 0 0 1-1-1zM6.34 19.66a1 1 0 0 1-1.41 0l-1.42-1.42a1 1 0 1 1 1.41-1.41l1.42 1.42a1 1 0 0 1 0 1.41zm12.02-13.32a1 1 0 0 1-1.41 0l-1.42-1.42a1 1 0 0 1 1.41-1.41l1.42 1.42a1 1 0 0 1 0 1.41z"/></svg>
+        <!-- Moon Icon -->
+        <svg id="theme-moon" viewBox="0 0 24 24"><path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10 0-4.8 3.5-8.9 8.2-9.8.5-.1 1 .2 1.2.7.2.5 0 1.1-.4 1.4-2.8 1.9-4.3 5.3-3.8 8.7.5 3.5 3.3 6.3 6.8 6.8 3.4.5 6.8-1 8.7-3.8.3-.4.9-.6 1.4-.4.5.2.8.7.7 1.2-.9 4.7-5 8.2-9.8 8.2z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- RESUME BANNER (DYNAMICALLY SHOWN) -->
+  <div id="resume-banner" class="resume-banner animate-fade-in" style="display: none;">
+    <div class="resume-banner-text">
+      <h4>Hai un test non completato</h4>
+      <p>Vuoi riprendere la compilazione dal punto in cui avevi interrotto?</p>
+    </div>
+    <div class="resume-banner-actions">
+      <button class="btn btn-outline" style="padding: 7px 14px; font-size: 12px;" onclick="clearSavedProgress()">Ricomincia</button>
+      <button class="btn btn-primary" style="padding: 7px 14px; font-size: 12px;" onclick="resumeProgress()">Riprendi test</button>
+    </div>
+  </div>
+
+  <!-- INTRO SCREEN -->
+  <div id="screen-intro" class="screen intro-screen glass-card animate-fade-in">
+    <div class="intro-hero">
+      <h1>Valutazione delle difficoltà di apprendimento</h1>
+      <p style="margin-top:0.75rem">Questo strumento di screening analizza <strong>25 indicatori</strong> distribuiti in 7 aree cognitive per supportare l'identificazione precoce di possibili Disturbi Specifici dell'Apprendimento (DSA): dislessia, disortografia, disgrafia e discalculia.</p>
+      <p>La compilazione richiede circa <strong>8–12 minuti</strong>. Al termine sarà possibile stampare un referto dettagliato con legenda dei colori e indicazioni operative.</p>
+    </div>
+    
+    <div class="disclaimer-box" role="note">
+      <strong><span>⚠</span> Avviso importante:</strong> Questo questionario è uno strumento di screening orientativo e <strong>non sostituisce in alcun modo una diagnosi clinica</strong>. Un punteggio elevato non implica la presenza di un disturbo. Qualsiasi sospetto deve essere confermato da professionisti sanitari abilitati (neuropsichiatra infantile, psicologo clinico, logopedista) secondo i protocolli previsti dalla <strong>Consensus Conference 2011</strong> e dalla <strong>Legge 170/2010</strong>.
+    </div>
+    
+    <p class="subject-label">Il questionario riguarda:</p>
+    <div class="subject-grid" role="group" aria-label="Seleziona il soggetto">
+      <button class="subject-card" id="btn-child" onclick="setSubject('child')" aria-pressed="false">
+        <span class="sc-icon" aria-hidden="true">👶</span>
+        <span class="sc-title">Un bambino o ragazzo</span>
+        <span class="sc-sub">Compilato da un genitore, insegnante o educatore che conosce bene il soggetto</span>
+      </button>
+      <button class="subject-card" id="btn-adult" onclick="setSubject('adult')" aria-pressed="false">
+        <span class="sc-icon" aria-hidden="true">🧑</span>
+        <span class="sc-title">Un adulto</span>
+        <span class="sc-sub">Compilazione autonoma o con supporto di un familiare / professionista</span>
+      </button>
+    </div>
+    
+    <p class="subject-label" style="margin-bottom:12px">Aree di indagine incluse:</p>
+    <div class="area-pills" role="list">
+      <span class="area-pill" style="background:#e6f4f1;border-color:#0F766E;color:#0F766E" role="listitem">Lettura</span>
+      <span class="area-pill" style="background:#eff6ff;border-color:#1d4ed8;color:#1d4ed8" role="listitem">Scrittura e ortografia</span>
+      <span class="area-pill" style="background:#f5f3ff;border-color:#5b21b6;color:#5b21b6" role="listitem">Memoria e apprendimento</span>
+      <span class="area-pill" style="background:#fff7ed;border-color:#c2410c;color:#c2410c" role="listitem">Linguaggio orale</span>
+      <span class="area-pill" style="background:#fffbeb;border-color:#b45309;color:#b45309" role="listitem">Matematica e calcolo</span>
+      <span class="area-pill" style="background:#f0fdf4;border-color:#166534;color:#166534" role="listitem">Attenzione e organizzazione</span>
+      <span class="area-pill" style="background:#fdf2f8;border-color:#9d174d;color:#9d174d" role="listitem">Sfera emotiva</span>
+    </div>
+    
+    <div class="nav-bar" style="border-top: none; padding-top: 1.5rem;">
+      <span></span>
+      <button class="btn btn-primary" id="btn-start" onclick="startTest()" disabled aria-disabled="true">
+        Inizia il questionario
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- QUESTIONS SCREEN -->
+  <div id="screen-questions" class="screen questions-screen animate-fade-in" style="display:none">
+    <div class="progress-wrap" aria-label="Avanzamento questionario">
+      <div class="progress-meta">
+        <span id="prog-text">0 di 25 domande completate</span>
+        <span id="prog-pct">0%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar" id="progress-bar" style="width:0%"></div>
+      </div>
+    </div>
+    
+    <div class="area-nav" id="area-nav" role="tablist" aria-label="Navigazione aree"></div>
+    
+    <div class="area-header">
+      <div class="area-icon" id="area-icon" aria-hidden="true"></div>
+      <div class="area-meta">
+        <div class="area-title" id="area-title"></div>
+        <div class="area-counter" id="area-counter"></div>
+      </div>
+    </div>
+    
+    <div class="q-stack" id="q-stack" role="list"></div>
+    
+    <div class="nav-bar">
+      <button class="btn btn-outline" id="btn-prev" onclick="prevArea()" disabled>
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Indietro
+      </button>
+      <span class="nav-info" id="nav-info"></span>
+      <button class="btn btn-primary" id="btn-next" onclick="nextArea()" disabled>
+        Avanti
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div id="screen-results" class="screen results-screen glass-card animate-fade-in" style="display:none">
+
+    <!-- Print-only header -->
+    <div class="print-header" id="print-header" aria-hidden="true">
+      <div class="ph-title">Referto di Screening DSA</div>
+      <div class="ph-sub">Questionario di valutazione delle difficoltà di apprendimento — documento orientativo non diagnostico</div>
+      <div class="ph-meta">
+        <div class="ph-meta-item"><span class="pm-label">Data compilazione</span><span class="pm-val" id="ph-date">—</span></div>
+        <div class="ph-meta-item"><span class="pm-label">Soggetto valutato</span><span class="pm-val" id="ph-subject">—</span></div>
+        <div class="ph-meta-item"><span class="pm-label">Punteggio complessivo</span><span class="pm-val" id="ph-score">—</span></div>
+      </div>
+    </div>
+
+    <div class="results-header">
+      <h1>Risultati del questionario</h1>
+      <p id="results-intro"></p>
+    </div>
+    
+    <!-- Risk Card (Redesigned) -->
+    <div class="risk-card" id="risk-card" role="alert">
+      <div class="risk-left">
+        <div class="circular-progress">
+          <svg>
+            <circle class="circle-bg" cx="40" cy="40" r="36"></circle>
+            <circle class="circle-fill" id="circular-progress-fill" cx="40" cy="40" r="36"></circle>
+          </svg>
+          <span class="score-value" id="overall-score-badge">0%</span>
+        </div>
+      </div>
+      <div class="risk-right">
+        <div class="rc-tag"><span id="risk-label-text"></span></div>
+        <div class="rc-title" id="risk-title"></div>
+        <div class="rc-desc" id="risk-desc"></div>
+      </div>
+    </div>
+    
+    <!-- Dashboard Detail (Redesigned Grid) -->
+    <div class="areas-section">
+      <h2>Dettaglio per area di valutazione</h2>
+      <div class="area-grid" id="area-list" role="list"></div>
+    </div>
+    
+    <!-- Colors Legend -->
+    <div class="color-legend" role="note" aria-label="Legenda colori">
+      <h3>🎨 Legenda dei colori — indicatori di rischio</h3>
+      <div class="legend-grid">
+        <div class="legend-item">
+          <div class="legend-swatch" style="background:#e6f4f1;border:2px solid #059669;color:#065f46" aria-label="Verde">●</div>
+          <div class="legend-body">
+            <span class="l-label" style="color:#065f46">Verde — Basso rischio</span>
+            <span class="l-range">Punteggio 0–29%</span>
+            <span class="l-desc">Nessun segnale rilevante in quest'area. Monitoraggio periodico consigliato.</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch" style="background:#fef3c7;border:2px solid #d97706;color:#78350f" aria-label="Ambra">◑</div>
+          <div class="legend-body">
+            <span class="l-label" style="color:#78350f">Ambra — Rischio moderato</span>
+            <span class="l-range">Punteggio 30–49%</span>
+            <span class="l-desc">Presenza di alcuni indicatori. Confronto con insegnanti e consulto orientativo suggeriti.</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch" style="background:#fff7ed;border:2px solid #ea580c;color:#7c2d12" aria-label="Arancio">◕</div>
+          <div class="legend-body">
+            <span class="l-label" style="color:#7c2d12">Arancio — Rischio elevato</span>
+            <span class="l-range">Punteggio 50–69%</span>
+            <span class="l-desc">Presenza significativa di indicatori. Valutazione specialistica fortemente consigliata.</span>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch" style="background:#fef2f2;border:2px solid #dc2626;color:#7f1d1d" aria-label="Rosso">●</div>
+          <div class="legend-body">
+            <span class="l-label" style="color:#7f1d1d">Rosso — Rischio molto elevato</span>
+            <span class="l-range">Punteggio 70–100%</span>
+            <span class="l-desc">Alta densità di indicatori. Invio urgente a NPI o psicologo clinico.</span>
+          </div>
+        </div>
+      </div>
+      <p class="color-note">
+        <strong>Nota sui colori:</strong> In stampa in bianco e nero ogni fascia di rischio è identificabile anche dal simbolo grafico a fianco del punteggio (● basso, ◑ moderato, ◕ elevato, ● molto elevato) e dal valore percentuale numerico. Il sistema è progettato per essere leggibile anche in assenza di colore, in conformità alle linee guida WCAG 2.1 sull'accessibilità. I colori non costituiscono da soli un dato diagnostico: sono guide visive per la lettura dei punteggi.
+      </p>
+    </div>
+    
+    <!-- Actions Section -->
+    <div class="action-section" id="action-section" role="note">
+      <h3>
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9l2 2 4-4"/></svg>
+        Indicazioni operative
+      </h3>
+      <div id="action-body"></div>
+    </div>
+    
+    <!-- Result actions navigation -->
+    <div class="result-nav">
+      <button class="btn btn-print" onclick="window.print()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2m2 4h6a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2zm8-12V5a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v4"/></svg>
+        Stampa referto PDF
+      </button>
+      <button class="btn btn-outline" onclick="sendToExpert()">
+        Condividi referto via mail
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 10.742l4.828 2.414m0 0a3 3 0 1 0 4.167-3.918 3 3 0 0 0-4.167 3.918zM6.5 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>
+      </button>
+      <button class="restart" onclick="restartTest()">↩ Ricomincia il test</button>
+    </div>
+    
+    <div class="legal-note" role="contentinfo">
+      <strong>Nota legale e clinica:</strong> Questo referto è prodotto da uno strumento di screening automatizzato a scopo orientativo. Non ha valore diagnostico ai sensi della Legge 170/2010 (Nuove norme in materia di disturbi specifici di apprendimento in ambito scolastico) e delle relative Linee Guida MIUR (2011). La diagnosi di DSA può essere effettuata esclusivamente da équipe multidisciplinari accreditate presso il Servizio Sanitario Nazionale o da professionisti privati certificati. Per informazioni sui servizi territoriali: Servizio di Neuropsichiatria Infantile (NPI) della propria ASL. — Strumento sviluppato a fini divulgativi ed educativi.
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>Strumento di screening orientativo. Non sostituisce la valutazione clinica. — Legge 170/2010 · Consensus Conference DSA 2011</p>
+</footer>
+
+<script>
+/* ─── DATI ─── */
+const AREAS = [
+  {
+    id:'lettura', label:'Lettura', icon:'📖',
+    color:'#0d9488', fill:'#ccfbf1', bg:'#e6f4f1',
+    qs:[
+      'Ha difficoltà a leggere ad alta voce: commette errori frequenti (saltare parole, invertire o confondere lettere come b/d, p/q, m/n)?',
+      'Legge molto più lentamente rispetto ai coetanei della stessa età?',
+      'Perde il filo durante la lettura: salta righe o rilegge la stessa riga più volte?',
+      'Ha difficoltà a comprendere ciò che ha letto, anche dopo averlo riletto?',
+      'Evita attivamente le attività di lettura o mostra resistenza/ansia quando deve leggere?'
+    ]
+  },
+  {
+    id:'scrittura', label:'Scrittura e ortografia', icon:'✏️',
+    color:'#1d4ed8', fill:'#dbeafe', bg:'#eff6ff',
+    qs:[
+      'Commette molti errori ortografici nonostante conosca le regole grammaticali?',
+      'Inverte o omette lettere e sillabe nelle parole scritte (es. "toto" invece di "tutto", "futo" invece di "flauto")?',
+      'Ha una scrittura a mano disordinata, irregolare o molto difficile da leggere?',
+      'Ha difficoltà a copiare correttamente dalla lavagna o da un testo a stampa?',
+      'Scrive molto lentamente e con grande sforzo anche per testi brevi, oppure tiene la penna in modo anomalo?'
+    ]
+  },
+  {
+    id:'memoria', label:'Memoria e apprendimento', icon:'🧠',
+    color:'#5b21b6', fill:'#ede9fe', bg:'#f5f3ff',
+    qs:[
+      'Ha difficoltà a memorizzare sequenze ordinate come i giorni della settimana, i mesi, l\'alfabeto o le tabelline?',
+      'Fatica a seguire istruzioni verbali composte da più passaggi consecutivi?',
+      'Confonde facilmente destra e sinistra, oppure ha difficoltà con i concetti di orientamento spaziale (sopra/sotto, prima/dopo)?',
+      'Ha difficoltà a ricordare nomi propri, termini specifici, vocaboli nuovi o appena appresi?'
+    ]
+  },
+  {
+    id:'linguaggio', label:'Linguaggio orale', icon:'🗣️',
+    color:'#c2410c', fill:'#ffedd5', bg:'#fff7ed',
+    qs:[
+      'Ha difficoltà a pronunciare correttamente parole lunghe, nuove o straniere?',
+      'Sperimenta frequentemente il fenomeno "tip-of-tongue": sa cosa vuole dire ma non riesce a trovare la parola giusta?',
+      'Ha avuto un ritardo nello sviluppo del linguaggio in età prescolare (prime parole tardive, frasi incomplete, pronuncia scorretta)?'
+    ]
+  },
+  {
+    id:'matematica', label:'Matematica e calcolo', icon:'🔢',
+    color:'#b45309', fill:'#fffbeb', bg:'#fffbeb',
+    qs:[
+      'Ha difficoltà con i calcoli a mente, anche su operazioni semplici (es. 7+8, 15−6, 3×4)?',
+      'Confonde simboli matematici (+, −, ×, ÷) o cifre simili nella forma (6/9, 3/8, 1/7)?',
+      'Ha difficoltà a leggere l\'orologio analogico, a stimare il tempo che passa o a gestire la pianificazione temporale?'
+    ]
+  },
+  {
+    id:'attenzione', label:'Attenzione e organizzazione', icon:'🎯',
+    color:'#166534', fill:'#f0fdf4', bg:'#f0fdf4',
+    qs:[
+      'Ha difficoltà a sostenere l\'attenzione per periodi prolungati su compiti scolastici o lavorativi?',
+      'Perde spesso oggetti necessari (libri, quaderni, chiavi) o si dimentica impegni importanti anche se li ha scritti?',
+      'Ha difficoltà a pianificare e organizzare il proprio lavoro in modo autonomo senza supporto esterno?'
+    ]
+  },
+  {
+    id:'emotivo', label:'Sfera emotiva e comportamentale', icon:'💭',
+    color:'#9d174d', fill:'#fdf2f8', bg:'#fdf2f8',
+    qs:[
+      'Mostra frustrazione intensa, ansia marcata o evitamento sistematico di fronte a compiti di lettura e scrittura?',
+      'Ha un rendimento molto discontinuo: eccellente in alcune aree, molto carente in altre apparentemente simili per difficoltà?'
+    ]
+  }
+];
+
+const OPTS = ['Mai','Raramente','Spesso','Quasi sempre'];
+const ALL_N = AREAS.reduce((s,a)=>s+a.qs.length,0);
+let state = {screen:'intro', subject:null, answers:{}, areaIdx:0};
+
+/* ─── THEME MANAGER ─── */
+function initTheme() {
+  const savedTheme = localStorage.getItem('theme');
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  
+  if (savedTheme === 'dark' || (!savedTheme && systemDark)) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('theme-moon').style.display = 'none';
+    document.getElementById('theme-sun').style.display = 'block';
+  } else {
+    document.documentElement.setAttribute('data-theme', 'light');
+    document.getElementById('theme-moon').style.display = 'block';
+    document.getElementById('theme-sun').style.display = 'none';
+  }
+}
+
+function toggleTheme() {
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  let newTheme = 'light';
+  
+  if (currentTheme === 'light') {
+    newTheme = 'dark';
+    document.getElementById('theme-moon').style.display = 'none';
+    document.getElementById('theme-sun').style.display = 'block';
+  } else {
+    newTheme = 'light';
+    document.getElementById('theme-moon').style.display = 'block';
+    document.getElementById('theme-sun').style.display = 'none';
+  }
+  
+  document.documentElement.setAttribute('data-theme', newTheme);
+  localStorage.setItem('theme', newTheme);
+}
+
+/* ─── LOCAL STORAGE SAVE STATE ─── */
+function saveStateToLocalStorage() {
+  localStorage.setItem('screening_dsa_state', JSON.stringify({
+    subject: state.subject,
+    answers: state.answers,
+    areaIdx: state.areaIdx,
+    screen: state.screen
+  }));
+}
+
+function checkSavedState() {
+  const saved = localStorage.getItem('screening_dsa_state');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (parsed.subject && Object.keys(parsed.answers).length > 0) {
+        document.getElementById('resume-banner').style.display = 'flex';
+      }
+    } catch(e) {
+      localStorage.removeItem('screening_dsa_state');
+    }
+  }
+}
+
+function resumeProgress() {
+  const saved = localStorage.getItem('screening_dsa_state');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      state.subject = parsed.subject;
+      state.answers = parsed.answers;
+      state.areaIdx = parsed.areaIdx || 0;
+      
+      setSubject(state.subject);
+      document.getElementById('resume-banner').style.display = 'none';
+      
+      if (parsed.screen === 'results') {
+        showResults();
+      } else {
+        startTest();
+      }
+    } catch(e) {
+      clearSavedProgress();
+    }
+  }
+}
+
+function clearSavedProgress() {
+  localStorage.removeItem('screening_dsa_state');
+  document.getElementById('resume-banner').style.display = 'none';
+  restartTest();
+}
+
+/* ─── HELPERS ─── */
+function totalAnswered(){return Object.keys(state.answers).length;}
+function areaStart(ai){return AREAS.slice(0,ai).reduce((s,a)=>s+a.qs.length,0);}
+function areaAnswered(ai){return AREAS[ai].qs.map((_,qi)=>state.answers[`${ai}_${qi}`]!==undefined).filter(Boolean).length;}
+function areaComplete(ai){return areaAnswered(ai)===AREAS[ai].qs.length;}
+
+function areaScore(ai){
+  return AREAS[ai].qs.reduce((s,_,qi)=>s+(state.answers[`${ai}_${qi}`]??0),0);
+}
+function areaPct(ai){return Math.round(areaScore(ai)/AREAS[ai].qs.length/3*100);}
+
+function overallPct(){
+  const total=AREAS.reduce((s,_,i)=>s+areaScore(i),0);
+  const max=AREAS.reduce((s,a)=>s+a.qs.length*3,0);
+  return Math.round(total/max*100);
+}
+
+function riskLevel(){
+  const op=overallPct();
+  const high=AREAS.map((_,i)=>areaPct(i)).filter(p=>p>=50).length;
+  if(op<25&&high===0)return 0;
+  if(op<40&&high<=1)return 1;
+  if(op<60&&high<=3)return 2;
+  return 3;
+}
+
+function riskColor(pct){
+  if(pct<30)return{fill:'#e6f4f1',stroke:'#059669',text:'#065f46',sym:'●'};
+  if(pct<50)return{fill:'#fef3c7',stroke:'#d97706',text:'#78350f',sym:'◑'};
+  if(pct<70)return{fill:'#fff7ed',stroke:'#ea580c',text:'#7c2d12',sym:'◕'};
+  return{fill:'#fef2f2',stroke:'#dc2626',text:'#7f1d1d',sym:'●'};
+}
+
+const RISK_DATA=[
+  {cls:'risk-0',sym:'✓',label:'Rischio basso',title:'Nessun segnale significativo rilevato',
+   desc:'Le risposte non evidenziano pattern compatibili con disturbi specifici dell\'apprendimento. Si consiglia di continuare a monitorare le prestazioni nel tempo. In caso di dubbi puntuali, un confronto informale con un insegnante specializzato rimane sempre utile.',
+   actions:`<p>Non sono necessarie azioni urgenti. Si consiglia di:</p><ul><li>Monitorare le prestazioni scolastiche o lavorative nel corso dei prossimi mesi</li><li>Ripetere il questionario in caso di peggioramento delle difficoltà</li><li>Consultare un insegnante per chiarimenti su eventuali difficoltà isolate</li></ul>`},
+  {cls:'risk-1',sym:'◑',label:'Rischio moderato',title:'Alcuni indicatori meritano attenzione',
+   desc:'Sono presenti segnali che possono indicare la presenza di difficoltà di apprendimento in aree specifiche. Non si tratta necessariamente di un DSA, ma una valutazione più approfondita può chiarire la situazione.',
+   actions:`<p>Si consiglia di:</p><ul><li>Parlare con il coordinatore di classe o l'insegnante referente DSA della scuola</li><li>Richiedere un consulto orientativo con un logopedista specialistico</li><li>Tenere un diario delle difficoltà osservate per poterle documentare dettagliatamente</li><li>Contattare lo sportello informativo DSA della scuola (se disponibile)</li></ul>`},
+  {cls:'risk-2',sym:'◕',label:'Rischio elevato',title:'Più aree mostrano segnali significativi',
+   desc:'Il profilo di risposte suggerisce la presenza di difficoltà in più ambiti cognitivi, con un pattern che può essere compatibile con uno o più disturbi specifici dell\'apprendimento. Una valutazione specialistica è fortemente raccomandata.',
+   actions:`<p>Azioni raccomandate con urgenza moderata:</p><ul><li>Richiedere una valutazione diagnostica presso il <strong>Servizio di Neuropsichiatria Infantile (NPI)</strong> della propria ASL — il servizio è gratuito tramite SSN</li><li>In alternativa, rivolgersi a uno <strong>psicologo clinico o logopedista</strong> privato accreditato per la diagnosi DSA</li><li>Informare la scuola della situazione per attivare misure dispensative e compensative in via provvisoria (PDP precoce)</li><li>Con la diagnosi ufficiale si accede alle tutele previste dalla <strong>Legge 170/2010</strong></li></ul>`},
+  {cls:'risk-3',sym:'●',label:'Rischio molto elevato',title:'Pattern compatibile con DSA — valutazione urgente',
+   desc:'Le risposte mostrano un profilo altamente coerente con disturbi specifici dell\'apprendimento. La densità e la distribuzione degli indicatori in più aree rendono necessaria una valutazione clinica il prima possibile.',
+   actions:`<p>Azioni da intraprendere con priorità alta:</p><ul><li>Contattare con urgenza il <strong>Servizio di Neuropsichiatria Infantile (NPI)</strong> del distretto sanitario locale per chiedere una valutazione completa per sospetto DSA</li><li>Rivolgersi a uno specialista privato (psicologo/neuropsichiatra) se le liste di attesa del SSN sono eccessivamente lunghe</li><li>Informare immediatamente la scuola per attivare un <strong>Piano Didattico Personalizzato (PDP)</strong> in via precauzionale</li><li>Raccogliere tutta la documentazione disponibile (quaderni, prove di lettura/scrittura, schede scolastiche) da presentare alla valutazione clinica</li><li>Per informazioni e supporto locale: <em>Associazione Italiana Dislessia (AID)</em> — visitando il sito aiditalia.org</li></ul>`}
+];
+
+/* ─── UI FUNCTIONS ─── */
+function showScreen(id){
+  ['intro','questions','results'].forEach(s=>{
+    document.getElementById('screen-'+s).style.display=s===id?'block':'none';
+  });
+  state.screen=id;
+  saveStateToLocalStorage();
+}
+
+function setSubject(s){
+  state.subject=s;
+  document.getElementById('btn-child').classList.toggle('active',s==='child');
+  document.getElementById('btn-child').setAttribute('aria-pressed',s==='child');
+  document.getElementById('btn-adult').classList.toggle('active',s==='adult');
+  document.getElementById('btn-adult').setAttribute('aria-pressed',s==='adult');
+  document.getElementById('btn-start').disabled=false;
+  document.getElementById('btn-start').removeAttribute('aria-disabled');
+  saveStateToLocalStorage();
+}
+
+function startTest(){
+  if(!state.subject)return;
+  showScreen('questions');
+  renderQuestions();
+}
+
+function renderQuestions(){
+  const ai=state.areaIdx;
+  const area=AREAS[ai];
+  const ta=totalAnswered();
+  const pct=Math.round(ta/ALL_N*100);
+
+  /* progress */
+  document.getElementById('progress-bar').style.width=pct+'%';
+  document.getElementById('progress-bar').parentElement.setAttribute('aria-valuenow',pct);
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-text').textContent=`${ta} di ${ALL_N} domande completate`;
+
+  /* area tabs */
+  const nav=document.getElementById('area-nav');
+  nav.innerHTML=AREAS.map((a,i)=>{
+    const done=areaComplete(i);
+    const active=i===ai;
+    
+    let tabStyle = '';
+    if (active) {
+      tabStyle = `background:${a.color};color:#fff;border-color:transparent;`;
+    } else if (done) {
+      tabStyle = `background:${a.bg};color:${a.color};border-color:rgba(13, 148, 136, 0.2);`;
+    }
+    
+    return`<button class="a-tab${done?' done':''}${active?' active':''}" 
+      style="${tabStyle}"
+      onclick="jumpArea(${i})" aria-current="${active?'true':'false'}"
+      title="${a.label}${done?' ✓':''}">${a.icon} ${a.label}${done?' ✓':''}</button>`;
+  }).join('');
+
+  /* area header */
+  document.getElementById('area-icon').textContent=area.icon;
+  document.getElementById('area-icon').style.background=area.bg;
+  document.getElementById('area-icon').style.color=area.color;
+  document.getElementById('area-title').textContent=area.label;
+  document.getElementById('area-counter').textContent=`Area ${ai+1} di ${AREAS.length} — ${areaAnswered(ai)} di ${area.qs.length} risposte fornite`;
+
+  /* questions */
+  const stack=document.getElementById('q-stack');
+  const globalStart=areaStart(ai);
+  stack.innerHTML=area.qs.map((q,qi)=>{
+    const key=`${ai}_${qi}`;
+    const val=state.answers[key];
+    const opts=OPTS.map((o,oi)=>{
+      const sel=val===oi?`opt-selected opt-${oi}`:'';
+      return`<button class="q-opt ${sel}" onclick="answer('${key}',${oi})" aria-pressed="${val===oi}">${o}</button>`;
+    }).join('');
+    return`<div class="q-card${val!==undefined?' done':''}" id="q-card-${key}" role="listitem">
+      <div class="q-num">Domanda ${globalStart+qi+1} di ${ALL_N}</div>
+      <div class="q-text">${q}</div>
+      <div class="q-opts" role="group" aria-label="Rispondi alla domanda ${globalStart+qi+1}">${opts}</div>
+    </div>`;
+  }).join('');
+
+  /* nav */
+  const complete=areaComplete(ai);
+  const isLast=ai===AREAS.length-1;
+  document.getElementById('btn-prev').disabled=ai===0;
+  document.getElementById('btn-next').disabled=!complete;
+  document.getElementById('btn-next').innerHTML=isLast?`Vedi risultati
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7m0 0l-7 7m7-7H3"/></svg>`:`Avanti
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>`;
+  document.getElementById('nav-info').textContent=`${areaAnswered(ai)} / ${area.qs.length} in quest'area`;
+}
+
+function answer(key,val){
+  const prevVal = state.answers[key];
+  state.answers[key]=val;
+  
+  saveStateToLocalStorage();
+  
+  // Aggiungi classe attiva per animazione soft
+  const card = document.getElementById(`q-card-${key}`);
+  if (card) {
+    card.classList.add('done');
+    card.classList.add('animate-scale-up');
+    setTimeout(() => card.classList.remove('animate-scale-up'), 400);
+  }
+  
+  renderQuestions();
+  
+  // Auto-scroll soft alla domanda successiva se si risponde per la prima volta
+  if (prevVal === undefined) {
+    const ai=state.areaIdx;
+    const area=AREAS[ai];
+    const currentQi = parseInt(key.split('_')[1]);
+    if (currentQi < area.qs.length - 1) {
+      setTimeout(() => {
+        const nextCard = document.getElementById(`q-card-${ai}_${currentQi + 1}`);
+        if (nextCard) {
+          nextCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          nextCard.classList.add('active');
+          setTimeout(() => nextCard.classList.remove('active'), 1000);
+        }
+      }, 250);
+    }
+  }
+}
+
+function jumpArea(i){
+  state.areaIdx=i;
+  saveStateToLocalStorage();
+  renderQuestions();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function prevArea(){
+  if(state.areaIdx>0){
+    state.areaIdx--;
+    saveStateToLocalStorage();
+    renderQuestions();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+}
+
+function nextArea(){
+  if(!areaComplete(state.areaIdx))return;
+  if(state.areaIdx<AREAS.length-1){
+    state.areaIdx++;
+    saveStateToLocalStorage();
+    renderQuestions();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  else showResults();
+}
+
+function showResults(){
+  showScreen('results');
+
+  const op=overallPct();
+  const rl=riskLevel();
+  const rd=RISK_DATA[rl];
+  const subjectLabel=state.subject==='child'?'Bambino / ragazzo (segnalazione esterna)':'Adulto (auto-compilazione)';
+
+  /* print header */
+  const now=new Date();
+  document.getElementById('ph-date').textContent=now.toLocaleDateString('it-IT',{day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('ph-subject').textContent=subjectLabel;
+  document.getElementById('ph-score').textContent=`${op}% — ${rd.label}`;
+
+  /* intro */
+  document.getElementById('results-intro').innerHTML=
+    `Punteggio complessivo: <strong>${op}%</strong> degli indicatori di rischio segnalati. 
+    Soggetto: <em>${subjectLabel}</em>. Si ricorda che questo è un questionario di screening orientativo e non diagnostico.`;
+
+  /* risk card & circular progress */
+  const rc=document.getElementById('risk-card');
+  rc.className='risk-card '+rd.cls;
+  document.getElementById('overall-score-badge').textContent=op+'%';
+  
+  // Calculate dashoffset for circular progress svg: 2 * pi * r (r=36) -> ~226
+  const circleDashOffset = 226 - (226 * op / 100);
+  document.getElementById('circular-progress-fill').style.strokeDashoffset = circleDashOffset;
+  
+  document.getElementById('risk-label-text').textContent=rd.label;
+  document.getElementById('risk-title').textContent=rd.title;
+  document.getElementById('risk-desc').textContent=rd.desc;
+
+  /* area list grid */
+  const list=document.getElementById('area-list');
+  list.innerHTML=AREAS.map((a,i)=>{
+    const pct=areaPct(i);
+    const rc2=riskColor(pct);
+    return`<div class="area-row" role="listitem">
+      <div class="ar-left">
+        <div class="ar-top">
+          <span class="ar-name">${a.icon} ${a.label}</span>
+          <span class="ar-pct" style="color:${rc2.text}">${pct}%<span class="ar-sym">${rc2.sym}</span></span>
+        </div>
+        <div class="ar-track">
+          <div class="ar-fill" style="width:${pct}%;background:${rc2.stroke}"></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  /* actions */
+  document.getElementById('action-body').innerHTML=rd.actions;
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function sendToExpert(){
+  const subjectLabel=state.subject==='child'?'Bambino / ragazzo':'Adulto';
+  const text=encodeURIComponent(
+    `Referto Screening DSA\n`+
+    `Soggetto valutato: ${subjectLabel}\n`+
+    `Data compilazione: ${new Date().toLocaleDateString('it-IT')}\n`+
+    `Punteggio complessivo: ${overallPct()}% — Livello di rischio: ${RISK_DATA[riskLevel()].label}\n\n`+
+    `Dettaglio Punteggi per Area:\n`+
+    AREAS.map((a,i)=>`- ${a.label}: ${areaPct(i)}%`).join('\n') +
+    `\n\nGenerato automaticamente tramite la piattaforma Screening DSA.`
+  );
+  window.open(`mailto:?subject=Referto%20Screening%20DSA%20-%20${subjectLabel}&body=${text}`,'_blank');
+}
+
+function restartTest(){
+  state={screen:'intro',subject:null,answers:{},areaIdx:0};
+  localStorage.removeItem('screening_dsa_state');
+  
+  document.getElementById('btn-child').classList.remove('active');
+  document.getElementById('btn-child').setAttribute('aria-pressed','false');
+  document.getElementById('btn-adult').classList.remove('active');
+  document.getElementById('btn-adult').setAttribute('aria-pressed','false');
+  document.getElementById('btn-start').disabled=true;
+  document.getElementById('btn-start').setAttribute('aria-disabled','true');
+  
+  showScreen('intro');
+}
+
+// Inizializzazione al caricamento
+window.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  checkSavedState();
+});
+</script>
+</body>
+</html>
